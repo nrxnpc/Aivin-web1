@@ -1,0 +1,30 @@
+import { UserRole } from '../../common/enums/user-role.enum';
+import { Restaurant } from './restaurant.entity';
+import { UserAction } from './user-action.entity';
+import { UserFavorite } from './user-favorite.entity';
+import { Transaction } from './transaction.entity';
+import { Review } from './review.entity';
+import { RestaurantAdmin } from './restaurant-admin.entity';
+export declare class User {
+    id: string;
+    telegram_id: number;
+    email: string;
+    password: string;
+    first_name: string;
+    last_name: string;
+    username: string;
+    phone: string;
+    role: UserRole;
+    avatar_url: string;
+    preferences: Record<string, any>;
+    is_active: boolean;
+    last_active_at: Date;
+    created_at: Date;
+    updated_at: Date;
+    owned_restaurants: Restaurant[];
+    actions: UserAction[];
+    favorites: UserFavorite[];
+    transactions: Transaction[];
+    reviews: Review[];
+    restaurant_admins: RestaurantAdmin[];
+}

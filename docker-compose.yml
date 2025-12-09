@@ -1,0 +1,99 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: aivin-postgres
+    environment:
+      POSTGRES_DB: aivin
+      POSTGRES_USER: aivin_user
+      POSTGRES_PASSWORD: aivin_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - aivin-network
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: aivin-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - aivin-network
+
+  # NestJS Backend
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    container_name: aivin-backend
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: postgresql://aivin_user:aivin_password@postgres:5432/aivin
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: your-super-secret-jwt-key-change-in-production
+      TELEGRAM_BOT_TOKEN: YOUR_TELEGRAM_BOT_TOKEN
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - aivin-network
+    command: npm run start:dev
+
+  # FastAPI AI Engine
+  ai-engine:
+    build:
+      context: ./ai-engine
+      dockerfile: Dockerfile.dev
+    container_name: aivin-ai-engine
+    environment:
+      DATABASE_URL: postgresql://aivin_user:aivin_password@postgres:5432/aivin
+      REDIS_URL: redis://redis:6379
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./ai-engine:/app
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - aivin-network
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
+  # React Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    container_name: aivin-frontend
+    environment:
+      # Remove VITE_API_URL to use the proxy
+      VITE_AI_ENGINE_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    networks:
+      - aivin-network
+    command: npm run dev
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  aivin-network:
+    driver: bridge

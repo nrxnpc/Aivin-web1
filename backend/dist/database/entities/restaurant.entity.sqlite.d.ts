@@ -1,0 +1,37 @@
+import { RestaurantStatus, CuisineType } from '../../common/enums/user-role.enum';
+import { User } from './user.entity';
+import { MenuItem } from './menu-item.entity';
+import { Campaign } from './campaign.entity';
+import { UserAction } from './user-action.entity';
+import { Transaction } from './transaction.entity';
+import { Review } from './review.entity';
+export declare class Restaurant {
+    id: string;
+    name: string;
+    description: string;
+    cuisine_type: CuisineType;
+    address: string;
+    coordinates: string;
+    phone: string;
+    email: string;
+    website: string;
+    instagram: string;
+    telegram: string;
+    status: RestaurantStatus;
+    rating: number;
+    review_count: number;
+    price_range: number;
+    features: Record<string, any>;
+    opening_hours: Record<string, any>;
+    images: string[];
+    verified_at: string;
+    created_at: string;
+    updated_at: string;
+    owner: User;
+    verified_by: User;
+    menu_items: MenuItem[];
+    campaigns: Campaign[];
+    actions: UserAction[];
+    transactions: Transaction[];
+    reviews: Review[];
+}

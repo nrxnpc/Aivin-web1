@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aivin - Test Mode</title>
+    
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f0f0;
+        overflow-x: hidden;
+      }
+      
+      #root {
+        min-height: 100vh;
+        width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div style="padding: 20px; text-align: center; color: #666;">
+        Загружается...
+      </div>
+    </div>
+    
+    <script>
+      console.log('=== AIVIN DEBUG MODE ===')
+      console.log('1. HTML загружен')
+      
+      document.addEventListener('DOMContentLoaded', () => {
+        console.log('2. DOM готов')
+        
+        const root = document.getElementById('root')
+        if (!root) {
+          console.error('3. ERROR: #root элемент не найден!')
+          return
+        }
+        
+        console.log('3. #root найден:', root)
+        
+        // Устанавливаем содержимое напрямую
+        root.innerHTML = `
+          <div style="
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            text-align: center;
+          ">
+            <h1 style="font-size: 3rem; margin-bottom: 1rem;">🍽️ Aivin</h1>
+            <p style="font-size: 1.5rem; margin-bottom: 1rem; color: #e6f2ff;">Тестовый режим</p>
+            <p style="font-size: 1rem; margin-bottom: 2rem; color: #cce7ff;">Если вы видите этот экран, HTML и JavaScript работают</p>
+            
+            <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px; margin: 20px 0;">
+              <p style="margin-bottom: 10px;">✅ HTML загружен</p>
+              <p style="margin-bottom: 10px;">✅ CSS применен</p>
+              <p style="margin-bottom: 10px;">✅ JavaScript выполняется</p>
+              <p>⏳ Проверяем React...</p>
+            </div>
+            
+            <button onclick="testReact()" 
+                    style="
+                      background: white;
+                      color: #667eea;
+                      border: none;
+                      padding: 15px 30px;
+                      border-radius: 10px;
+                      font-size: 1.1rem;
+                      font-weight: bold;
+                      cursor: pointer;
+                      margin: 10px;
+                    ">
+              Тест React
+            </button>
+            
+            <button onclick="showLogs()" 
+                    style="
+                      background: rgba(255,255,255,0.2);
+                      color: white;
+                      border: 1px solid white;
+                      padding: 10px 20px;
+                      border-radius: 8px;
+                      font-size: 0.9rem;
+                      cursor: pointer;
+                      margin: 10px;
+                    ">
+              Показать логи
+            </button>
+          </div>
+        `
+        
+        console.log('4. HTML контент установлен')
+        
+        // Глобальные функции для тестирования
+        window.testReact = async () => {
+          try {
+            console.log('5. Тестируем импорт React...')
+            
+            // Проверяем доступность модулей
+            const reactModule = await import('/node_modules/.vite/deps/react.js?v=e838ece8')
+            console.log('6. React модуль загружен:', reactModule)
+            
+            const reactDomModule = await import('/node_modules/.vite/deps/react-dom_client.js?v=1be295ee')
+            console.log('7. ReactDOM модуль загружен:', reactDomModule)
+            
+            alert('✅ React модули доступны! Проблема в другом.')
+            
+            // Пробуем загрузить наш main.tsx
+            try {
+              console.log('8. Пробуем загрузить main.tsx...')
+              await import('/src/main.tsx')
+              console.log('9. main.tsx загружен успешно!')
+              alert('✅ main.tsx тоже работает!')
+            } catch (err) {
+              console.error('9. ERROR в main.tsx:', err)
+              alert('❌ Ошибка в main.tsx: ' + err.message)
+            }
+            
+          } catch (err) {
+            console.error('6. ERROR при загрузке React:', err)
+            alert('❌ Ошибка React: ' + err.message)
+          }
+        }
+        
+        window.showLogs = () => {
+          const logs = console.log.toString()
+          alert('Откройте Developer Tools (F12) для просмотра логов консоли')
+        }
+      })
+      
+      // Обработчик ошибок
+      window.addEventListener('error', (e) => {
+        console.error('ERROR:', e.error)
+        alert('Ошибка: ' + e.error.message)
+      })
+      
+      console.log('=== Скрипт инициализации завершен ===')
+    </script>
+  </body>
+</html>

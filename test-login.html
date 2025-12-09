@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Admin Login</title>
+</head>
+<body>
+    <h1>Test Admin Login</h1>
+    <form id="loginForm">
+        <div>
+            <label>Email: <input type="email" id="email" value="admin@aivin.ru" required></label>
+        </div>
+        <div>
+            <label>Password: <input type="password" id="password" value="SuperAdmin123!" required></label>
+        </div>
+        <div>
+            <button type="submit">Login</button>
+        </div>
+    </form>
+    <div id="result"></div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            try {
+                const response = await fetch('http://localhost:3001/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email, password }),
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    document.getElementById('result').innerHTML = `
+                        <h2>Login Successful!</h2>
+                        <p>Token: ${data.access_token}</p>
+                        <p>User: ${data.user.first_name} ${data.user.last_name} (${data.user.role})</p>
+                        <a href="http://localhost:3000/admin/dashboard" target="_blank">Go to Admin Dashboard</a>
+                    `;
+                } else {
+                    document.getElementById('result').innerHTML = `
+                        <h2>Login Failed</h2>
+                        <p>Error: ${data.message}</p>
+                    `;
+                }
+            } catch (error) {
+                document.getElementById('result').innerHTML = `
+                    <h2>Error</h2>
+                    <p>${error.message}</p>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>

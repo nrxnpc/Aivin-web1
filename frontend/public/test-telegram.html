@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram WebApp Test</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .result {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        button {
+            background-color: #0088cc;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #006699;
+        }
+    </style>
+</head>
+<body>
+    <h1>Telegram WebApp SDK Test</h1>
+    
+    <button onclick="checkTelegram()">Check Telegram WebApp SDK</button>
+    
+    <div id="result"></div>
+    
+    <div id="initData"></div>
+    
+    <script>
+        function checkTelegram() {
+            const resultDiv = document.getElementById('result');
+            const initDataDiv = document.getElementById('initData');
+            
+            if (window.Telegram && window.Telegram.WebApp) {
+                resultDiv.innerHTML = '<div class="result success"><h2>Success!</h2><p>Telegram WebApp SDK loaded successfully.</p></div>';
+                
+                // Display init data
+                const webApp = window.Telegram.WebApp;
+                initDataDiv.innerHTML = `
+                    <div class="result success">
+                        <h3>Init Data:</h3>
+                        <pre>${JSON.stringify(webApp.initDataUnsafe, null, 2)}</pre>
+                    </div>
+                `;
+                
+                // Try to call some methods
+                try {
+                    webApp.ready();
+                    console.log('WebApp.ready() called successfully');
+                } catch (e) {
+                    console.error('Error calling WebApp.ready():', e);
+                }
+            } else {
+                resultDiv.innerHTML = '<div class="result error"><h2>Error!</h2><p>Telegram WebApp SDK not loaded or not available.</p></div>';
+            }
+        }
+        
+        // Run check on page load
+        window.addEventListener('load', checkTelegram);
+    </script>
+</body>
+</html>

@@ -1,0 +1,304 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* Custom Telegram Web App styles */
+:root {
+  --tg-theme-bg-color: #ffffff;
+  --tg-theme-text-color: #000000;
+  --tg-theme-hint-color: #999999;
+  --tg-theme-link-color: #2481cc;
+  --tg-theme-button-color: #2481cc;
+  --tg-theme-button-text-color: #ffffff;
+  --tg-theme-secondary-bg-color: #f1f1f1;
+}
+
+/* Base styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--tg-theme-bg-color, #ffffff);
+  color: var(--tg-theme-text-color, #000000);
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Telegram Web App specific styles */
+.telegram-web-app {
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Loading animation */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Button styles */
+.btn-primary {
+  @apply bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold py-4 px-6 rounded-2xl;
+  @apply hover:from-blue-600 hover:to-indigo-700 active:scale-95 transition-all duration-200 shadow-lg;
+}
+
+.btn-secondary {
+  @apply bg-gradient-to-r from-gray-200 to-gray-300 text-gray-800 font-semibold py-4 px-6 rounded-2xl;
+  @apply hover:from-gray-300 hover:to-gray-400 active:scale-95 transition-all duration-200 shadow-md;
+}
+
+/* Card styles */
+.card {
+  @apply bg-white rounded-3xl shadow-lg border border-gray-100 p-6;
+}
+
+/* Safe area styles for mobile */
+.safe-area-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Touch feedback */
+.touch-feedback {
+  @apply active:scale-95 transition-transform duration-100;
+}
+
+/* Swipe card specific styles */
+.swipe-card {
+  @apply absolute inset-0 bg-white rounded-3xl shadow-xl border border-gray-200;
+  @apply transform-gpu will-change-transform;
+}
+
+/* Restaurant image styles */
+.restaurant-image {
+  @apply w-full h-64 object-cover rounded-t-3xl;
+}
+
+/* Gradient overlays */
+.gradient-overlay {
+  background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.7) 100%);
+}
+
+/* Animation utilities */
+.fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-in-left {
+  animation: slideInLeft 0.4s ease-out;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.slide-in-right {
+  animation: slideInRight 0.4s ease-out;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.2;
+  color: #111827; /* Ensure headings are visible */
+}
+
+/* Input styles */
+input, textarea, select {
+  @apply block w-full px-4 py-3 border border-gray-200 rounded-2xl;
+  @apply focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200;
+}
+
+/* Error styles */
+.error {
+  @apply text-red-500 text-sm mt-1;
+}
+
+/* Ensure text visibility in all contexts */
+.text-visible {
+  color: #111827 !important; /* Dark gray for high contrast */
+}
+
+.text-visible-light {
+  color: #6b7280 !important; /* Medium gray for secondary text */
+}
+
+.text-visible-tertiary {
+  color: #9ca3af !important; /* Light gray for tertiary text */
+}
+
+/* Back button specific styles */
+.back-button {
+  @apply p-2 rounded-xl transition-colors font-medium;
+  color: #111827 !important; /* Ensure back button text is visible */
+}
+
+.back-button:hover {
+  @apply bg-gray-100;
+}
+
+/* Additional text visibility classes for different contexts */
+.text-primary {
+  color: #111827 !important;
+}
+
+.text-secondary {
+  color: #6b7280 !important;
+}
+
+.text-tertiary {
+  color: #9ca3af !important;
+}
+
+/* Ensure buttons have proper text visibility */
+button {
+  color: #111827;
+  font-weight: 500;
+}
+
+button:disabled {
+  color: #9ca3af;
+}
+
+/* Enhanced shadow utilities */
+.shadow-lg {
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.shadow-xl {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.shadow-2xl {
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* Smooth transitions */
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.transition-colors {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* Line clamp for text truncation */
+.line-clamp-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* Gradient backgrounds */
+.bg-gradient-primary {
+  @apply bg-gradient-to-r from-blue-500 to-indigo-600;
+}
+
+.bg-gradient-secondary {
+  @apply bg-gradient-to-r from-gray-200 to-gray-300;
+}
+
+.bg-gradient-success {
+  @apply bg-gradient-to-r from-green-500 to-emerald-600;
+}
+
+.bg-gradient-warning {
+  @apply bg-gradient-to-r from-amber-500 to-orange-600;
+}
+
+.bg-gradient-danger {
+  @apply bg-gradient-to-r from-red-500 to-rose-600;
+}
+
+/* Border radius utilities */
+.rounded-3xl {
+  border-radius: 1.5rem;
+}
+
+.rounded-4xl {
+  border-radius: 2rem;
+}
+
+/* Spacing utilities */
+.p-4\.5 {
+  padding: 1.125rem;
+}
+
+.p-5\.5 {
+  padding: 1.375rem;
+}
+
+.p-6\.5 {
+  padding: 1.625rem;
+}

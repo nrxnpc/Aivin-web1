@@ -1,0 +1,87 @@
+import { Repository } from 'typeorm';
+import { HttpService } from '@nestjs/axios';
+import { ConfigService } from '@nestjs/config';
+import { User } from '../database/entities/user.entity';
+import { Restaurant } from '../database/entities/restaurant.entity';
+import { UserAction } from '../database/entities/user-action.entity';
+import { UserFavorite } from '../database/entities/user-favorite.entity';
+import { Transaction } from '../database/entities/transaction.entity';
+import { GetInvitesDto, SwipeActionDto, UserStatsDto, RestaurantSummaryDto } from './dto/user.dto';
+export declare class UserService {
+    private userRepository;
+    private restaurantRepository;
+    private userActionRepository;
+    private userFavoriteRepository;
+    private transactionRepository;
+    private httpService;
+    private configService;
+    constructor(userRepository: Repository<User>, restaurantRepository: Repository<Restaurant>, userActionRepository: Repository<UserAction>, userFavoriteRepository: Repository<UserFavorite>, transactionRepository: Repository<Transaction>, httpService: HttpService, configService: ConfigService);
+    getInvites(userId: string, filters: GetInvitesDto): Promise<any>;
+    recordSwipe(userId: string, swipeData: SwipeActionDto): Promise<{
+        success: boolean;
+        message: string;
+    }>;
+    getFavorites(userId: string): Promise<RestaurantSummaryDto[]>;
+    addToFavorites(userId: string, restaurantId: string): Promise<{
+        success: boolean;
+        message: string;
+    }>;
+    removeFromFavorites(userId: string, restaurantId: string): Promise<{
+        success: boolean;
+        message: string;
+    }>;
+    getVisitHistory(userId: string): Promise<{
+        id: string;
+        restaurant: RestaurantSummaryDto;
+        amount: number;
+        discount_amount: number;
+        currency: string;
+        visit_date: Date;
+        items: any[];
+    }[]>;
+    getUserStats(userId: string): Promise<UserStatsDto>;
+    getRestaurantDetails(restaurantId: string, userId?: string): Promise<{
+        is_favorite: boolean;
+        menu_items: import("../database/entities/menu-item.entity").MenuItem[];
+        active_campaigns: import("../database/entities/campaign.entity").Campaign[];
+        id: string;
+        name: string;
+        description: string;
+        cuisine_type: import("../common/enums/user-role.enum").CuisineType;
+        address: string;
+        coordinates: string;
+        phone: string;
+        email: string;
+        website: string;
+        instagram: string;
+        telegram: string;
+        status: import("../common/enums/user-role.enum").RestaurantStatus;
+        rating: number;
+        review_count: number;
+        price_range: number;
+        features: Record<string, any>;
+        opening_hours: Record<string, any>;
+        images: string[];
+        verified_at: Date;
+        iiko_enabled: boolean;
+        iiko_api_key: string;
+        iiko_organization_id: string;
+        iiko_terminal_id: string;
+        iiko_last_sync: Date;
+        iiko_sync_status: string;
+        created_at: Date;
+        updated_at: Date;
+        owner: User;
+        verified_by: User;
+        campaigns: import("../database/entities/campaign.entity").Campaign[];
+        actions: UserAction[];
+        transactions: Transaction[];
+        reviews: import("../database/entities/review.entity").Review[];
+        restaurant_admins: import("../database/entities/restaurant-admin.entity").RestaurantAdmin[];
+    }>;
+    private getFallbackRecommendations;
+    private calculateDistance;
+    private recordUserAction;
+    private getUserSwipeStats;
+    private formatRestaurantSummary;
+}
